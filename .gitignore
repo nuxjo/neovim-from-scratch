@@ -1,0 +1,11 @@
+# Archivos temporales
+*.swp
+*.swo
+*~
+
+# Archivos de respaldo
+*.bak
+*.old
+
+# Archivos de sistema
+.DS_Store

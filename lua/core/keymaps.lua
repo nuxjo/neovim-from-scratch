@@ -1,0 +1,102 @@
+-- ==========================================
+-- ATAJOS PERSONALIZADOS
+-- ==========================================
+
+local map = vim.keymap.set
+
+-- Líder
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+-- Guardar
+map("n", "<leader>w", "<cmd>write<cr>", {
+	desc = "Guardar archivo",
+})
+
+-- Salir
+map("n", "<leader>q", "<cmd>quit<cr>", {
+	desc = "Cerrar ventana",
+})
+
+-- Limpiar búsqueda
+map("n", "<Esc>", "<cmd>nohlsearch<cr>", {
+	desc = "Limpiar resaltado de búsqueda",
+})
+
+-- Mover líneas seleccionadas
+map("v", "J", ":m '>+1<cr>gv=gv", {
+	desc = "Mover selección hacia abajo",
+})
+
+map("v", "K", ":m '<-2<cr>gv=gv", {
+	desc = "Mover selección hacia arriba",
+})
+
+-- Mantener centrado al navegar
+map("n", "<C-d>", "<C-d>zz")
+map("n", "<C-u>", "<C-u>zz")
+map("n", "n", "nzzzv")
+map("n", "N", "Nzzzv")
+
+-- Divisiones
+map("n", "<leader>sv", "<cmd>vsplit<cr>", {
+	desc = "División vertical",
+})
+
+map("n", "<leader>sh", "<cmd>split<cr>", {
+	desc = "División horizontal",
+})
+
+-- Telescope
+map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Buscar archivos" })
+map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Buscar texto en archivos" })
+map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Buscar buffers" })
+map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Buscar en la ayuda" })
+
+-- Diagnosticos LSP
+map("n", "<leader>d", vim.diagnostic.open_float, {
+	desc = "Mostrar diagnóstico",
+})
+
+map("n", "]d", function()
+	vim.diagnostic.jump({ count = 1 })
+end, {
+	desc = "Siguiente diagnóstico",
+})
+
+map("n", "[d", function()
+	vim.diagnostic.jump({ count = -1 })
+end, {
+	desc = "Diagnóstico anterior",
+})
+
+-- Code Actions
+map("n", "<leader>ca", vim.lsp.buf.code_action, {
+	desc = "Acciones de código",
+})
+
+-- Oil: explorador de archivos
+map("n", "<leader>e", "<cmd>Oil<cr>", {
+	desc = "Abrir explorador de archivos",
+})
+
+-- Navegación entre buffers
+map("n", "<S-h>", "<cmd>bprevious<cr>", {
+	desc = "Buffer anterior",
+})
+
+map("n", "<S-l>", "<cmd>bnext<cr>", {
+	desc = "Buffer siguiente",
+})
+
+-- Gestión de buffers
+map("n", "<leader>bd", "<cmd>bdelete<cr>", {
+	desc = "Cerrar buffer actual",
+})
+
+-- Formateo de código
+map("n", "<leader>f", function()
+	require("core.format").format()
+end, {
+	desc = "Formatear archivo",
+})
