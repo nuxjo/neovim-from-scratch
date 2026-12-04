@@ -54,8 +54,34 @@ map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Buscar buffers" }
 map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Buscar en la ayuda" })
 
 -- Diagnosticos LSP
-map("n", "<leader>d", vim.diagnostic.open_float, {
-	desc = "Mostrar diagnóstico",
+map("n", "<leader>d", function()
+    local bufnr, winid = vim.diagnostic.open_float({
+        focusable = true,
+        border = "rounded",
+        source = true,
+    })
+
+    if bufnr and winid then
+        vim.api.nvim_set_current_win(winid)
+
+        local function close_float()
+            if vim.api.nvim_win_is_valid(winid) then
+                vim.api.nvim_win_close(winid, true)
+            end
+        end
+
+        vim.keymap.set("n", "q", close_float, {
+            buffer = bufnr,
+            silent = true,
+        })
+
+        vim.keymap.set("n", "<Esc>", close_float, {
+            buffer = bufnr,
+            silent = true,
+        })
+    end
+end, {
+    desc = "Mostrar diagnóstico",
 })
 
 map("n", "]d", function()

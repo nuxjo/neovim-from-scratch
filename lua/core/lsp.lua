@@ -15,6 +15,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.lsp.enable("lua_ls")
+vim.lsp.enable("pyright")
+vim.lsp.enable("ts_ls")
+vim.lsp.enable("clangd")
 
 -- ==========================================
 -- DIAGNOSTICOS: VISUALIZACION
@@ -30,6 +33,3 @@ vim.diagnostic.config({
     },
 })
 
-local variable_prueba = 123
-local prueba_uno = 1
-local prueba_dos = 2
