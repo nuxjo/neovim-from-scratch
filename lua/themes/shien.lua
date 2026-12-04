@@ -23,10 +23,10 @@ local highlights = {
 
 	Statement = { fg = "#B5A5CC" },
 	Keyword = { fg = "#B5A5CC" },
-    Special = { fg = "#B5A5CC" },
+	Special = { fg = "#B5A5CC" },
 	Type = { fg = "#A8B8C9" },
 
-    Visual = { fg = "#c9c1d7", bg = "#494454" },
+	Visual = { fg = "#c9c1d7", bg = "#494454" },
 	CursorLine = { bg = "#1B1D23" },
 	LineNr = { fg = "#686673" },
 	CursorLineNr = { fg = colors.primary, bold = true },
@@ -75,23 +75,41 @@ local highlights = {
 	OilDir = { fg = "#B9B5C4" },
 	OilDirIcon = { fg = colors.primary, bold = true },
 
-    -- Funciones incorporadas (built-in)
-    ["@function.builtin"] = { fg = "#A4BED6" },
+	-- Funciones incorporadas (built-in)
+	["@function.builtin"] = { fg = "#A4BED6" },
 
-    -- Variables incorporadas
-    ["@variable.builtin"] = { fg = "#A4BED6" },
+	-- Variables incorporadas
+	["@variable.builtin"] = { fg = "#A4BED6" },
 
-    -- Llamadas a métodos
-    ["@function.method.call"] = { fg = "#A4BED6" },
+	-- Llamadas a métodos
+	["@function.method.call"] = { fg = "#A4BED6" },
 
-    -- Tipos incorporados
-    ["@type.builtin"] = { fg = "#A4BED6" },
+	-- Tipos incorporados
+	["@type.builtin"] = { fg = "#A4BED6" },
 
-    -- Puntuación especial
-    ["@punctuation.special"] = { fg = "#A4BED6" },
+	-- Puntuación especial
+	["@punctuation.special"] = { fg = "#A4BED6" },
 
-    TelescopeBorder = { fg = colors.primary },
-    TelescopeTitle = { fg = "#B5A5CC", bold = true },
+	TelescopeBorder = { fg = colors.primary },
+	TelescopeTitle = { fg = "#B5A5CC", bold = true },
+
+	-- Quickfix / Location List
+	qfFileName = { fg = colors.primary },
+	qfLineNr = { fg = "#777481" },
+	qfText = { fg = "#D8D5DF" },
+	qfSeparator = { fg = "#777481" },
+	QuickFixLine = { fg = "#D8D5DF", bg = "#34313F" },
+
+	-- Mensajes y avisos de Neovim
+	MsgArea = { fg = "#D8D5DF", bg = colors.bg },
+	MoreMsg = { fg = colors.primary },
+	Question = { fg = colors.primary },
+
+	-- Barra de estado y separadores de mensajes
+	StatusLine = { fg = "#D8D5DF", bg = colors.surface },
+	StatusLineNC = { fg = "#777481", bg = colors.bg },
+	MsgSeparator = { link = "StatusLine" },
+	Directory = { fg = "#9e90b3" },
 }
 
 -- Aplicar tema
@@ -107,4 +125,3 @@ vim.g.colors_name = "shien"
 for group, settings in pairs(highlights) do
 	vim.api.nvim_set_hl(0, group, settings)
 end
-

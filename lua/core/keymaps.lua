@@ -96,6 +96,28 @@ end, {
 	desc = "Diagnóstico anterior",
 })
 
+-- Navegación y acciones LSP
+
+map("n", "gd", vim.lsp.buf.definition, {
+    desc = "Ir a la definición",
+})
+
+map("n", "gr", vim.lsp.buf.references, {
+    desc = "Buscar referencias",
+})
+
+map("n", "K", vim.lsp.buf.hover, {
+    desc = "Mostrar documentación",
+})
+
+map("n", "<leader>rn", vim.lsp.buf.rename, {
+    desc = "Renombrar símbolo",
+})
+
+map("n", "<leader>ds", vim.lsp.buf.document_symbol, {
+    desc = "Buscar símbolos del documento",
+})
+
 -- Code Actions
 map("n", "<leader>ca", vim.lsp.buf.code_action, {
 	desc = "Acciones de código",
