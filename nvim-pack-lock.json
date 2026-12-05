@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "gitsigns.nvim": {
+      "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
     "nvim-treesitter": {
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"

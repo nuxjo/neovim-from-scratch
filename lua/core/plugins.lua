@@ -20,6 +20,9 @@ vim.pack.add({
 
     -- Resaltado y análisis de sintaxis
     "https://github.com/nvim-treesitter/nvim-treesitter",
+
+    -- Integración visual con Git
+    "https://github.com/lewis6991/gitsigns.nvim",
 }, {
     load = true,
 })
