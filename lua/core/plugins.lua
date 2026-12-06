@@ -1,4 +1,3 @@
-
 -- ==========================================
 -- GESTOR NATIVO DE PLUGINS
 -- Neovim 0.12+
@@ -23,10 +22,9 @@ vim.pack.add({
 
     -- Integración visual con Git
     "https://github.com/lewis6991/gitsigns.nvim",
+
+    -- Debugging
+    "https://github.com/mfussenegger/nvim-dap",
 }, {
     load = true,
 })
-
-
-
-
