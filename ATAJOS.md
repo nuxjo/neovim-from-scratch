@@ -104,3 +104,16 @@ Estos atajos funcionan dentro de la interfaz de revisión de OpenCode.
 ---
 
 **Nota:** `Espacio` representa la tecla líder (`mapleader`). Los atajos de plugins pueden depender del contexto o del buffer en el que estés trabajando.
+
+## 8. Estructura de la configuración
+
+| Archivo / directorio | Responsabilidad |
+|---|---|
+| `init.lua` | Punto de entrada: carga los módulos de configuración |
+| `lua/core/` | Configuración central: opciones, atajos, LSP, autocmds, formato y plugins |
+| `lua/plugins/` | Configuración individual de cada plugin |
+| `lua/themes/` | Tema visual personalizado Shien |
+| `lsp/` | Configuración individual de los servidores LSP |
+| `nvim-pack-lock.json` | Versiones fijadas de los plugins |
+| `stylua.toml` | Reglas de formato para código Lua |
+| `.gitignore` | Archivos y directorios excluidos de Git |
