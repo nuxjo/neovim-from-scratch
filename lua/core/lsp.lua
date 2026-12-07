@@ -33,3 +33,4 @@ vim.diagnostic.config({
     },
 })
 
+vim.lsp.enable("bashls")

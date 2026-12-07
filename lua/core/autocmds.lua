@@ -29,8 +29,11 @@ autocmd("TextYankPost", {
 -- LSP: resaltar referencias automáticamente
 vim.api.nvim_create_autocmd("CursorHold", {
     callback = function()
-        if next(vim.lsp.get_clients({ bufnr = 0 })) then
-            vim.lsp.buf.document_highlight()
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+            if client:supports_method("textDocument/documentHighlight") then
+                vim.lsp.buf.document_highlight()
+                break
+            end
         end
     end,
 })
@@ -39,4 +42,13 @@ vim.api.nvim_create_autocmd("CursorMoved", {
     callback = function()
         vim.lsp.buf.clear_references()
     end,
+})
+
+-- Detectar archivos de servicios systemd
+autocmd("BufRead", {
+    pattern = "*.service",
+    callback = function()
+        vim.bo.filetype = "systemd"
+    end,
+    desc = "Detectar archivos systemd"
 })

@@ -25,6 +25,22 @@ vim.pack.add({
 
     -- Debugging
     "https://github.com/mfussenegger/nvim-dap",
+
+    -- Interfaz visual de debugging
+    "https://github.com/rcarriga/nvim-dap-ui",
+
+    -- Dependencia de nvim-dap-ui
+    "https://github.com/nvim-neotest/nvim-nio",
+
+    -- Terminal integrada para OpenCode
+    "https://github.com/folke/snacks.nvim",
+
+    -- Integración con OpenCode
+    "https://github.com/nickjvandyke/opencode.nvim",
+
+    -- Renderizado de Markdown
+    "https://github.com/MeanderingProgrammer/render-markdown.nvim",
+
 }, {
     load = true,
 })

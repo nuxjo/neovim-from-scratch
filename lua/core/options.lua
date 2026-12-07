@@ -30,7 +30,7 @@ opt.incsearch = true
 -- Ventanas y comportamiento
 opt.splitright = true
 opt.splitbelow = true
-opt.wrap = false
+opt.wrap = true
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 

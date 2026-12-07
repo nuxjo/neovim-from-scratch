@@ -4,9 +4,6 @@
 
 local map = vim.keymap.set
 
--- Líder
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
 
 -- Guardar
 map("n", "<leader>w", "<cmd>write<cr>", {
@@ -33,10 +30,21 @@ map("v", "K", ":m '<-2<cr>gv=gv", {
 })
 
 -- Mantener centrado al navegar
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
-map("n", "n", "nzzzv")
-map("n", "N", "Nzzzv")
+map("n", "<C-d>", "<C-d>zz", {
+    desc = "Bajar media pantalla y centrar",
+})
+
+map("n", "<C-u>", "<C-u>zz", {
+    desc = "Subir media pantalla y centrar",
+})
+
+map("n", "n", "nzzzv", {
+    desc = "Siguiente resultado de búsqueda y centrar",
+})
+
+map("n", "N", "Nzzzv", {
+    desc = "Resultado anterior de búsqueda y centrar",
+})
 
 -- Divisiones
 map("n", "<leader>sv", "<cmd>vsplit<cr>", {
@@ -189,4 +197,28 @@ map("n", "<leader>gg", function()
     vim.cmd("startinsert")
 end, {
     desc = "Abrir Lazygit",
+})
+
+-- ==========================================
+-- DAP: DEPURACION
+-- ==========================================
+
+local dap = require("dap")
+
+map("n", "<F5>", dap.continue, { desc = "DAP: Iniciar / Continuar" })
+map("n", "<F10>", dap.step_over, { desc = "DAP: Siguiente línea" })
+map("n", "<F11>", dap.step_into, { desc = "DAP: Entrar en función" })
+map("n", "<F12>", dap.step_out, { desc = "DAP: Salir de función" })
+map("n", "<leader>b", dap.toggle_breakpoint, { desc = "DAP: Alternar breakpoint" })
+map("n", "<leader>B", function()
+    dap.set_breakpoint(vim.fn.input("Condición del breakpoint: "))
+end, { desc = "DAP: Breakpoint condicional" })
+map("n", "<leader>du", dap.disconnect, { desc = "DAP: Desconectar" })
+map("n", "<leader>dr", dap.repl.open, { desc = "DAP: Abrir REPL" })
+
+-- Interfaz visual DAP
+local dapui = require("dapui")
+
+map("n", "<leader>dt", dapui.toggle, {
+    desc = "DAP: Alternar interfaz visual",
 })
