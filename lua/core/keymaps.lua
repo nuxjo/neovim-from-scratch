@@ -157,6 +157,12 @@ end, {
 	desc = "Formatear archivo",
 })
 
+-- Fondo exclusivo de Lazygit
+vim.api.nvim_set_hl(0, "LazygitNormal", {
+    fg = "#C8C7CE",
+    bg = "#15161B",
+})
+
 -- ==========================================
 -- GIT: LAZYGIT
 -- ==========================================
@@ -179,6 +185,9 @@ map("n", "<leader>gg", function()
         style = "minimal",
         border = "rounded",
     })
+
+    -- Aplicar fondo exclusivo de Lazygit
+    vim.wo[win].winhighlight = "Normal:LazygitNormal,NormalNC:LazygitNormal"
 
     vim.fn.termopen("lazygit", {
         on_exit = function()

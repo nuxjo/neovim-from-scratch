@@ -41,6 +41,9 @@ vim.pack.add({
     -- Renderizado de Markdown
     "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 
+    -- Barra de estado
+    "https://github.com/nvim-lualine/lualine.nvim",
+
 }, {
     load = true,
 })

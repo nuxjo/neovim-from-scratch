@@ -11,7 +11,7 @@ opt.relativenumber = true
 opt.signcolumn = "yes"
 opt.cursorline = true
 opt.termguicolors = true
-opt.showmode = true
+opt.showmode = false
 
 -- Edición
 opt.expandtab = true
