@@ -21,7 +21,7 @@ autocmd("BufWritePre", {
 -- Resaltar texto copiado
 autocmd("TextYankPost", {
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
     desc = "Resaltar texto copiado"
 })
